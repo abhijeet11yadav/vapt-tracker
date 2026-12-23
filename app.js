@@ -47,6 +47,21 @@ function setupEventListeners() {
             }
         });
     });
+
+    // Click to keep Description / Tool box expanded; click outside to close
+    document.addEventListener('click', (e) => {
+        const clickedBox = e.target.closest('.scroll-box');
+
+        document.querySelectorAll('.scroll-box.expanded').forEach(box => {
+            if (box !== clickedBox) {
+                box.classList.remove('expanded');
+            }
+        });
+
+        if (clickedBox) {
+            clickedBox.classList.toggle('expanded');
+        }
+    });
 }
 
 // 1. Fetch & Render Project List in Sidebar
@@ -220,7 +235,6 @@ async function handleAddMasterTemplate() {
 function applyDropdownColor(selectElement) {
     if (!selectElement) return;
 
-    // Remove any previously set state classes
     selectElement.classList.remove(
         'color-not-started', 'color-in-progress', 'color-completed',
         'color-pending', 'color-yes', 'color-no', 'color-recheck'
@@ -269,14 +283,17 @@ async function loadChecklist(projectId, scope) {
             return;
         }
 
-        // Loop once, assign colors directly on render
         items.forEach((item, index) => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td><strong>${index + 1}</strong></td>
                 <td><strong>${escapeHtml(item.name)}</strong></td>
-                <td><small>${escapeHtml(item.description || '')}</small></td>
-                <td><small>${escapeHtml(item.tool || '')}</small></td>
+                <td>
+                    <div class="scroll-box">${escapeHtml(item.description || '')}</div>
+                </td>
+                <td>
+                    <div class="scroll-box">${escapeHtml(item.tool || '')}</div>
+                </td>
                 <td>
                     <input type="text" id="url-${item.id}" value="${escapeHtml(item.vuln_url || '')}" placeholder="e.g. /api/login">
                 </td>
@@ -304,7 +321,6 @@ async function loadChecklist(projectId, scope) {
             `;
             tbody.appendChild(tr);
 
-            // Apply matching color immediately when table is loaded
             applyDropdownColor(document.getElementById(`prog-${item.id}`));
             applyDropdownColor(document.getElementById(`stat-${item.id}`));
         });
