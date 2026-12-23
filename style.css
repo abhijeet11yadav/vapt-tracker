@@ -13,6 +13,7 @@ body {
     overflow: hidden;
 }
 
+
 /* =========================================
    Sidebar & Toggle Animation
 ========================================= */
@@ -261,6 +262,21 @@ td {
     vertical-align: top;
 }
 
+/* Keep Description (col 3) & Tool (col 4) anchored and sized neatly */
+.table-container td:nth-child(3) {
+    position: relative;
+    width: 240px;
+    min-width: 220px;
+    height: 74px;
+}
+
+.table-container td:nth-child(4) {
+    position: relative;
+    width: 180px;
+    min-width: 160px;
+    height: 74px;
+}
+
 th {
     background: #1e293b;
     color: #cbd5e1;
@@ -315,6 +331,45 @@ textarea {
     padding: 40px !important;
 }
 
+/* =========================================
+   Expand on Hover & Click (Width + Height)
+========================================= */
+.scroll-box {
+    max-height: 52px;            /* Compact collapsed height (about 2 lines) */
+    width: 100%;
+    overflow: hidden;            /* Hides extra text without showing a scrollbar */
+    white-space: pre-wrap;       /* Preserves line-by-line breaks */
+    word-break: break-word;      /* Wraps long URLs/commands cleanly */
+    padding: 6px 8px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Expands on BOTH X-axis (width) and Y-axis (height) on hover or click */
+.scroll-box:hover,
+.scroll-box.expanded {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    width: 560px;                /* Wide X-axis expansion */
+    max-width: 75vw;             /* Fits cleanly on smaller screens */
+    min-height: 52px;
+    max-height: none;            /* Full Y-axis height — no scrollbar */
+    overflow: visible;
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: #f8fafc;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+    z-index: 999;
+}
 
 /* =========================================
    Progress & Status Dynamic Colors
